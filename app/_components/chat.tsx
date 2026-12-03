@@ -6,7 +6,7 @@ import { DefaultChatTransport, type UIMessage } from "ai";
 import { ArrowUp, Sparkles, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useQueryState } from "nuqs";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { Streamdown } from "streamdown";
 import { z } from "zod";
@@ -40,6 +40,7 @@ export function Chat() {
   const isOpen = chatOpen === "true";
   const bottomRef = useRef<HTMLDivElement>(null);
   const hasSentInitialMessage = useRef(false);
+  const isSendingRef = useRef(false);
 
   const transport = useMemo(
     () =>
@@ -58,14 +59,41 @@ export function Chat() {
     defaultValues: { message: "" },
   });
 
+  const isBusy = status === "submitted" || status === "streaming";
+
+  const send = useCallback(
+    async (text: string) => {
+      if (isSendingRef.current) {
+        return;
+      }
+
+      isSendingRef.current = true;
+
+      try {
+        await sendMessage({ text });
+      } finally {
+        isSendingRef.current = false;
+      }
+    },
+    [sendMessage],
+  );
+
   useEffect(() => {
     if (!isOpen || !initialMessage || hasSentInitialMessage.current || status !== "ready") {
       return;
     }
 
+    const storageKey = `fitai-initial-message:${initialMessage}`;
+
+    if (sessionStorage.getItem(storageKey)) {
+      hasSentInitialMessage.current = true;
+      return;
+    }
+
     hasSentInitialMessage.current = true;
-    void sendMessage({ text: initialMessage });
-  }, [isOpen, initialMessage, status, sendMessage]);
+    sessionStorage.setItem(storageKey, "sent");
+    void send(initialMessage);
+  }, [isOpen, initialMessage, status, send]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -76,6 +104,10 @@ export function Chat() {
   }
 
   const onSubmit = async (values: FormValues) => {
+    if (status !== "ready") {
+      return;
+    }
+
     await sendMessage({ text: values.message });
     form.reset();
   };
@@ -166,7 +198,7 @@ export function Chat() {
         ) : null}
         {status === "error" ? (
           <p className="text-sm text-destructive">
-            Não foi possível conversar agora. Tente novamente.
+            Não foi possível conversar agora. Aguarde um minuto e tente novamente.
           </p>
         ) : null}
         <div ref={bottomRef} className="pb-2" />
@@ -179,7 +211,8 @@ export function Chat() {
             type="button"
             variant="ghost"
             className="h-9 shrink-0 rounded-full bg-secondary px-4 text-sm font-medium text-foreground hover:bg-secondary/70"
-            onClick={() => void sendMessage({ text: suggestion })}
+            disabled={isBusy}
+            onClick={() => void send(suggestion)}
           >
             {suggestion}
           </Button>
@@ -210,7 +243,7 @@ export function Chat() {
             size="icon"
             aria-label="Enviar mensagem"
             className="size-12 rounded-full"
-            disabled={status === "submitted" || status === "streaming"}
+            disabled={isBusy}
           >
             <ArrowUp className="size-5" aria-hidden="true" />
           </Button>
