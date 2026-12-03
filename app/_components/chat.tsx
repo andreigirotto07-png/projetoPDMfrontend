@@ -52,7 +52,7 @@ export function Chat() {
     [initialMessage],
   );
 
-  const { messages, sendMessage, status } = useChat({ transport });
+  const { messages, sendMessage, status, error } = useChat({ transport });
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -197,9 +197,12 @@ export function Chat() {
           <p className="text-sm text-muted-foreground">Digitando...</p>
         ) : null}
         {status === "error" ? (
-          <p className="text-sm text-destructive">
-            Não foi possível conversar agora. Aguarde um minuto e tente novamente.
-          </p>
+          <div className="space-y-1">
+            <p className="text-sm text-destructive">
+              Não foi possível conversar agora. Aguarde um minuto e tente novamente.
+            </p>
+            {error ? <p className="break-words text-xs text-destructive/80">{error.message}</p> : null}
+          </div>
         ) : null}
         <div ref={bottomRef} className="pb-2" />
       </div>
