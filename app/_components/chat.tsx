@@ -45,7 +45,7 @@ export function Chat() {
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
-        api: `${process.env.NEXT_PUBLIC_API_URL}/ai`,
+        api: "/api/ai",
         credentials: "include",
         body: { initialMessage },
       }),
