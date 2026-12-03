@@ -11,9 +11,9 @@
     "generate:api": "orval"
   },
   "dependencies": {
-    "@ai-sdk/react": "3.0.51",
+    "@ai-sdk/react": "3.0.339",
     "@hookform/resolvers": "^7.0.8",
-    "ai": "6.0.49",
+    "ai": "6.0.336",
     "better-auth": "1.4.18",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
