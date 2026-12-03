@@ -1,0 +1,4 @@
+- SEMPRE chame as rotas da API por meio das funções geradas pelo Orval em app/_lib/api/fetch-generated/index.ts.
+- SEMPRE use o mutator customFetch de app/_lib/api/fetch.ts (envia cookies de sessão).
+- Quando a API mudar, SEMPRE rode pnpm exec orval para regenerar os tipos.
+- Sempre use Context7 para consultar a documentação das bibliotecas antes de usá-las.

@@ -1,0 +1,6 @@
+- Estilização: NUNCA use cores hard-coded (ex.: bg-[#000000]). SEMPRE use as variáveis de cor do tema em globals.css (bg-background, text-foreground, bg-primary etc.).
+- SEMPRE use componentes do shadcn/ui quando disponíveis (Button, Input, Card, Badge, Avatar...). Antes de criar um componente novo, verifique se o shadcn já tem um.
+- NUNCA crie mais de um componente no mesmo arquivo.
+- NUNCA verifique autenticação no middleware do Next.js. Faça a verificação na própria página (server component).
+- A página não deve ser client component; transforme em client component apenas os componentes que realmente precisam de interatividade.
+- Com Cache Components habilitado, todo acesso a headers(), cookies() ou dados não cacheados deve ficar dentro de um limite Suspense (fornecido por app/loading.tsx).
