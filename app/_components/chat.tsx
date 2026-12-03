@@ -165,9 +165,6 @@ export function Chat() {
             <div className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm text-foreground">
               Vamos configurar seu perfil?
             </div>
-            <div className="ml-auto w-fit rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm font-medium text-on-ink">
-              Começar!
-            </div>
           </div>
         ) : null}
 
