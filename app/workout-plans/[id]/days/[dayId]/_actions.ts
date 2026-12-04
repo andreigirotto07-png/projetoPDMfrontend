@@ -12,7 +12,8 @@ export async function startWorkoutAction(
   workoutPlanId: string,
   workoutDayId: string,
 ) {
-  const fetchOptions = { headers: await headers() };
+  const cookie = (await headers()).get("cookie") ?? "";
+  const fetchOptions = { headers: { cookie } };
   const result = await startWorkoutSession(workoutPlanId, workoutDayId, {
     fetchOptions,
   });
@@ -31,7 +32,8 @@ export async function completeWorkoutAction(
   workoutDayId: string,
   sessionId: string,
 ) {
-  const fetchOptions = { headers: await headers() };
+  const cookie = (await headers()).get("cookie") ?? "";
+  const fetchOptions = { headers: { cookie } };
   const result = await updateWorkoutSession(
     workoutPlanId,
     workoutDayId,
